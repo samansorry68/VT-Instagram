@@ -164,7 +164,7 @@ def analysis():
   top=[dict(x) for x in c.execute("SELECT username,COUNT(*) n FROM comments"+where+" GROUP BY username ORDER BY n DESC LIMIT 10",args)]
   words={}; stop=set("برای این اون من شما است هست که از به با در را و یا اما اگر هم چه می کنه کرد".split())
   for row in c.execute("SELECT text FROM comments"+where,args):
-   for w in re.findall(r"[\\wآ-ی]{3,}",row["text"] or ""):
+   for w in re.findall(r"[\wآ-ی]{3,}",row["text"] or ""):
     if w not in stop: words[w]=words.get(w,0)+1
   tw=sorted([{"word":k,"count":v} for k,v in words.items()],key=lambda x:x["count"],reverse=True)[:30]
  return jsonify(ok=True,sentiments=sentiments,top_users=top,top_words=tw,note="تحلیل احساسات محلی و تقریبی است.")
